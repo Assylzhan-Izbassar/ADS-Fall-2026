@@ -18,7 +18,7 @@ public:
     int find(int v) {
         if (parent[v] == v)
             return v;
-        return find(parent[v]); 
+        return parent[v] = find(parent[v]); // path compression
     }
 
     void unite(int a, int b) {
@@ -48,14 +48,21 @@ int main() {
 
     dsu.unite(0, 1);
     dsu.unite(2, 3);
-    dsu.unite(0, 3);
 
+    dsu.print();
+    
     if (dsu.find(1) == dsu.find(3)) {
         cout << "cycle detected!\n";
     } else {
         cout << "not cycle\n";
     }
-
+    dsu.unite(0, 3);
+    dsu.print();
+    if (dsu.find(0) == dsu.find(3)) {
+        cout << "cycle detected!\n";
+    } else {
+        cout << "not cycle\n";
+    }
     dsu.print();
 
     return 0; 

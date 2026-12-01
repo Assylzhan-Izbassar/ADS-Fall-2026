@@ -26,7 +26,7 @@ public:
     int find(int v) {
         if (parent[v] == v)
             return v;
-        return find(parent[v]); 
+        return parent[v] = find(parent[v]); 
     }
 
     void unite(int a, int b) {
